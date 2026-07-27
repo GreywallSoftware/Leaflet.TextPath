@@ -98,7 +98,8 @@ var PolylineTextPath = {
             svg.removeChild(pattern);
 
             /* Create string as long as path */
-            text = new Array(Math.ceil(isNaN(this._path.getTotalLength() / alength) ? 0 : this._path.getTotalLength() / alength)).join(text);
+            var ratio = this._path.getTotalLength() / alength;
+            text = new Array(Math.ceil(Number.isFinite(ratio) && ratio > 0 ? ratio : 0)).join(text);
         }
 
         /* Put it along the path using textPath */
